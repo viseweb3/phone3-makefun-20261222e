@@ -12,7 +12,11 @@ CHARACTER_CAP = 140
 
 
 def main() -> None:
-    """Verify the last words fit, then save them for the harness."""
+    """Verify the last words fit, then save them for the harness.
+
+    A phone at three percent cannot afford a second attempt, so the
+    length check happens before anything is written.
+    """
     if not 1 <= len(PHONE_TEXT) <= CHARACTER_CAP:
         raise ValueError(f"line is {len(PHONE_TEXT)} chars, cap is {CHARACTER_CAP}")
     destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
